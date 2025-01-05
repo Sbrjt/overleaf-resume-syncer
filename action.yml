@@ -1,6 +1,6 @@
 name: Auto-download resume from overleaf
 description: Fetches a resume pdf from an overleaf and commits it to the repository.
-authon: sbrjt
+author: sbrjt
 
 inputs:
   overleaf_url:
@@ -9,6 +9,11 @@ inputs:
   github_token:
     required: true
     description: GitHub token for authentication
+
+outputs:
+  pdf_name:
+    description: Name of the PDF downloaded
+    value: ${{ steps.set-output.outputs.pdf_name }}
 
 runs:
   using: 'composite'
@@ -26,10 +31,14 @@ runs:
       shell: bash
 
     - name: Run Selenium script
-      run: python ${GITHUB_ACTION_PATH}/selenium_script.py "${{ inputs.overleaf_url }}"
+      id: check-flag
+      run: |
+        python ${GITHUB_ACTION_PATH}/selenium_script.py "${{ inputs.overleaf_url }}"
       shell: bash
 
     - name: Commit the PDF file
+      id: set-output
+      if: steps.check-flag.outputs.skip != 'True'
       run: |
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
         git config --global user.name "github-actions[bot]"
@@ -37,9 +46,11 @@ runs:
         pdf_file=$(find . -type f -name "*.pdf" | head -n 1)
         echo "Found file: $pdf_file"
 
-        git add "$pdf_file"
+        git add resume.tex "$pdf_file"
         git commit -m "Resume updated"
         git push
+
+        echo "pdf_name=${pdf_file}" >> $GITHUB_OUTPUT
       env:
         GITHUB_TOKEN: '${{ inputs.github_token }}'
       shell: bash
