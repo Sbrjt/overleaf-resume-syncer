@@ -14,23 +14,26 @@ runs:
   using: 'composite'
   steps:
     - name: Checkout repo
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
+
+    - name: Create requirements.txt
+      run: |
+        echo "selenium" > requirements.txt
+      shell: bash 
 
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
         python-version: 3.x
+        cache: 'pip'
 
     - name: Install selenium
-      run: pip install selenium
+      run: pip install -r requirements.txt
       shell: bash
 
     - name: Run Selenium script
       id: check-flag
-      run: |
-        mkdir temp
-        python "${GITHUB_ACTION_PATH}/selenium_script.py" "${{ inputs.overleaf_url }}"
-        rm -rf temp
+      run: python "${GITHUB_ACTION_PATH}/selenium_script.py" "${{ inputs.overleaf_url }}"
       shell: bash
 
     - name: Commit the PDF file
