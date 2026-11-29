@@ -1,6 +1,5 @@
-<a href="https://github.com/search?q=%22Sbrjt%2Foverleaf-resume-syncer%22+language%3Ayaml&type=code">
-  <img src="https://img.shields.io/github/search?query=%22Sbrjt/overleaf-resume-syncer%22&label=used%20by&logo=github">
-</a>
+[![](https://img.shields.io/github/search?query=%22Sbrjt/overleaf-resume-syncer%22&label=used%20by&logo=github)](https://github.com/search?q=%22Sbrjt%2Foverleaf-resume-syncer%22+language%3Ayaml&type=code)
+[![](https://img.shields.io/badge/Overleaf-Integration-green?logo=overleaf)](https://github.com/marketplace/actions/auto-download-resume-from-overleaf)
 
 Overleaf is a popular LaTeX editor used for writing resumes. But the free-tier plan lacks Git and cloud drive integration. So every time you update your resume, you have to manually download the latest pdf for sharing - which quickly becomes tedious.
 
